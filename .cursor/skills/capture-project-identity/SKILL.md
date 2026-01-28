@@ -28,7 +28,8 @@ After collecting answers, write to `.intent/01-project-identity.json`:
   "stack": "string or array",
   "libraries": "string or array",
   "rules": "string or null",
-  "capturedAt": "ISO 8601 date"
+  "capturedAt": "ISO 8601 date",
+  "updatedAt": "ISO 8601 date"
 }
 ```
 

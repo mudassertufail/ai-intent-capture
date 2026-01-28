@@ -1,0 +1,23 @@
+{
+  "name": "intent-capture-cli",
+  "version": "1.0.0",
+  "description": "CLI tool to set up project knowledge capture in any project",
+  "bin": {
+    "intent-capture": "./intent-capture"
+  },
+  "scripts": {
+    "test": "echo \"No tests yet\""
+  },
+  "keywords": [
+    "cursor",
+    "ai",
+    "project-knowledge",
+    "intent-capture"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mudassertufail/intent-capture.git"
+  }
+}

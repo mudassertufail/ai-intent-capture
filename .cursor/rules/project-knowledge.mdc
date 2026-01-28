@@ -1,0 +1,23 @@
+---
+description: Project knowledge layers and where they live. Use when answering questions or making changes that depend on project identity, intent, technical docs, schema, PRDs, stories, or execution memory.
+alwaysApply: false
+globs: .intent/**/*
+---
+
+# Project Knowledge
+
+Project knowledge is stored under `.intent/` in order of source-of-truth:
+
+1. **Project Identity** – `01-project-identity.json` (name, repo root, stack, libraries, rules)
+2. **Intent** – `02-intent.json` / `02-intent.md` (intent doc + clarifications)
+3. **Technical Documentation** – `03-technical-docs.json` / `03-technical-docs.md`
+4. **Schema** – `04-schema.json` / `04-schema.md` (ERD, entities, migrations, API contracts)
+5. **PRDs** – `05-prds.json` (feature PRDs with stable IDs + dependencies)
+6. **Stories + Tasks** – `06-stories.json` (derived, ID-linked)
+7. **Execution Memory** – `07-execution-memory.json` (events independent of git/PR)
+
+When answering or implementing:
+
+- Read `.intent/manifest.json` to see what layers exist.
+- Prefer content in `.intent/` over assumptions.
+- To capture or update a layer, use the corresponding skill (e.g. "capture project identity", "capture intent").

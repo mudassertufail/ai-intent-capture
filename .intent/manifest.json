@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "layers": [
+    { "id": 1, "name": "project-identity", "file": "01-project-identity.json" },
+    { "id": 2, "name": "intent", "files": ["02-intent.json", "02-intent.md"] },
+    {
+      "id": 3,
+      "name": "technical-docs",
+      "files": ["03-technical-docs.json", "03-technical-docs.md"]
+    },
+    { "id": 4, "name": "schema", "files": ["04-schema.json", "04-schema.md"] },
+    { "id": 5, "name": "prds", "file": "05-prds.json" },
+    { "id": 6, "name": "stories-tasks", "file": "06-stories.json" },
+    { "id": 7, "name": "execution-memory", "file": "07-execution-memory.json" }
+  ]
+}

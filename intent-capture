@@ -1,0 +1,104 @@
+#!/bin/bash
+# Intent Capture CLI - Setup project knowledge capture from GitHub
+
+set -e
+
+REPO_URL="${INTENT_CAPTURE_REPO:-https://github.com/mudassertufail/intent-capture}"
+COMMAND="${1:-init}"
+
+case "$COMMAND" in
+  init)
+    echo "📦 Setting up project knowledge capture..."
+    
+    if [ -d ".cursor" ] || [ -d ".intent" ]; then
+      echo "⚠️  .cursor or .intent already exists. Use 'update' to refresh."
+      exit 1
+    fi
+    
+    TEMP_DIR=$(mktemp -d)
+    trap "rm -rf $TEMP_DIR" EXIT
+    
+    echo "📥 Downloading from $REPO_URL..."
+    git clone --depth=1 "$REPO_URL" "$TEMP_DIR" 2>/dev/null || {
+      echo "❌ Failed to clone repository. Check your network and repo URL."
+      exit 1
+    }
+    
+    echo "📋 Copying files..."
+    cp -r "$TEMP_DIR/.cursor" .
+    cp -r "$TEMP_DIR/.intent" .
+    
+    echo "✅ Setup complete!"
+    echo ""
+    echo "Next steps:"
+    echo "  1. Open this project in Cursor"
+    echo "  2. Say 'capture project identity' to start"
+    ;;
+    
+  update)
+    echo "🔄 Updating project knowledge capture..."
+    
+    if [ ! -d ".cursor" ] || [ ! -d ".intent" ]; then
+      echo "❌ Not initialized. Run 'intent-capture init' first."
+      exit 1
+    fi
+    
+    TEMP_DIR=$(mktemp -d)
+    trap "rm -rf $TEMP_DIR" EXIT
+    
+    git clone --depth=1 "$REPO_URL" "$TEMP_DIR" 2>/dev/null || {
+      echo "❌ Failed to clone repository."
+      exit 1
+    }
+    
+    # Backup existing captured data
+    if [ -f ".intent/01-project-identity.json" ]; then
+      BACKUP_DIR=".intent/.backup-$(date +%Y%m%d-%H%M%S)"
+      mkdir -p "$BACKUP_DIR"
+      cp -r .intent/*.json "$BACKUP_DIR/" 2>/dev/null || true
+      echo "💾 Backed up existing data to $BACKUP_DIR"
+    fi
+    
+    # Update .cursor (skills/rules)
+    rm -rf .cursor
+    cp -r "$TEMP_DIR/.cursor" .
+    
+    # Update .intent structure (but preserve data)
+    cp "$TEMP_DIR/.intent/manifest.json" .intent/
+    cp "$TEMP_DIR/.intent/README.md" .intent/
+    
+    echo "✅ Update complete!"
+    ;;
+    
+  status)
+    echo "📊 Project Knowledge Status"
+    echo ""
+    
+    if [ ! -d ".intent" ]; then
+      echo "❌ Not initialized. Run 'intent-capture init' first."
+      exit 1
+    fi
+    
+    for file in .intent/0*.json; do
+      if [ -f "$file" ]; then
+        basename "$file" | sed 's/^/  ✅ /'
+      else
+        basename "$file" 2>/dev/null | sed 's/^/  ⏳ /' || true
+      fi
+    done
+    ;;
+    
+  *)
+    echo "Intent Capture CLI"
+    echo ""
+    echo "Usage: intent-capture [command]"
+    echo ""
+    echo "Commands:"
+    echo "  init     Set up project knowledge capture (first time)"
+    echo "  update   Update skills/rules from GitHub (preserves data)"
+    echo "  status   Show which layers have been captured"
+    echo ""
+    echo "Set INTENT_CAPTURE_REPO to use a custom GitHub repo URL."
+    exit 1
+    ;;
+esac

@@ -3,7 +3,7 @@
 
 set -e
 
-REPO_URL="${INTENT_CAPTURE_REPO:-https://github.com/mudassertufail/intent-capture}"
+REPO_URL="${INTENT_CAPTURE_REPO:-https://github.com/mudassertufail/ai-intent-capture}"
 COMMAND="${1:-init}"
 
 case "$COMMAND" in

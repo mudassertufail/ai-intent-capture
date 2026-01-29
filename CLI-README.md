@@ -7,7 +7,7 @@ CLI tool to set up project knowledge capture in any project.
 ### Option A: Direct download
 
 ```bash
-curl -o intent-capture https://raw.githubusercontent.com/mudassertufail/intent-capture/main/intent-capture
+curl -o intent-capture https://raw.githubusercontent.com/mudassertufail/ai-intent-capture/main/intent-capture
 chmod +x intent-capture
 sudo mv intent-capture /usr/local/bin/
 ```
@@ -21,8 +21,8 @@ npm install -g intent-capture-cli
 ### Option C: Clone and use locally
 
 ```bash
-git clone https://github.com/mudassertufail/intent-capture.git
-cd intent-capture
+git clone https://github.com/mudassertufail/ai-intent-capture.git
+cd ai-intent-capture
 chmod +x intent-capture
 # Use ./intent-capture or add to PATH
 ```
@@ -65,7 +65,7 @@ Shows which knowledge layers have been captured (✅) and which are pending (⏳
 ### Custom GitHub repo
 
 ```bash
-INTENT_CAPTURE_REPO=https://github.com/your-org/your-template intent-capture init
+INTENT_CAPTURE_REPO=https://github.com/mudassertufail/ai-intent-capture intent-capture init
 ```
 
 ## What it does

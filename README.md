@@ -37,13 +37,13 @@ Use the CLI tool:
 
 ```bash
 # Option 1: Direct download
-curl -o intent-capture https://raw.githubusercontent.com/mudassertufail/intent-capture/main/intent-capture
+curl -o intent-capture https://raw.githubusercontent.com/mudassertufail/ai-intent-capture/main/intent-capture
 chmod +x intent-capture
 ./intent-capture init
 
 # Option 2: Clone this repo
-git clone https://github.com/mudassertufail/intent-capture.git
-cd intent-capture
+git clone https://github.com/mudassertufail/ai-intent-capture.git
+cd ai-intent-capture
 ./intent-capture init
 ```
 

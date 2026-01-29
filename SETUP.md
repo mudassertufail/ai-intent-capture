@@ -5,7 +5,7 @@ Follow these steps to push this project to GitHub and make it available for othe
 ## Prerequisites
 
 - Git installed
-- GitHub account (repo already created at https://github.com/mudassertufail/intent-capture)
+- GitHub account (repo already created at https://github.com/mudassertufail/ai-intent-capture)
 
 ## Step 1: Initialize Git (if not already done)
 
@@ -39,14 +39,14 @@ git commit -m "Initial commit: Project knowledge capture system with CLI"
 ## Step 4: Add remote and push
 
 ```bash
-git remote add origin https://github.com/mudassertufail/intent-capture.git
+git remote add origin https://github.com/mudassertufail/ai-intent-capture.git
 git branch -M main
 git push -u origin main
 ```
 
 ## Step 5: Verify
 
-Visit https://github.com/mudassertufail/intent-capture to confirm all files are there.
+Visit https://github.com/mudassertufail/ai-intent-capture to confirm all files are there.
 
 ## Step 6: Test the CLI
 
